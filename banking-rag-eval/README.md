@@ -27,6 +27,7 @@ query ────────────────────────�
 pip install -e ".[dev]"
 bankrag eval                                   # compare retrieval modes
 bankrag ask "Is there a fee for repaying my loan early?"
+bankrag serve                                  # open http://127.0.0.1:8000
 pytest -q
 ```
 

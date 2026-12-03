@@ -22,8 +22,26 @@ def main(argv: list[str] | None = None) -> int:
     e.add_argument("--golden", default="eval/golden.jsonl")
     e.add_argument("--min-hit-at-3", type=float, default=None, help="fail if hybrid hit@3 is below this")
 
+    s = sub.add_parser("serve", help="serve the local question-answering UI")
+    s.add_argument("--docs", default="data/docs")
+    s.add_argument("--host", default="127.0.0.1")
+    s.add_argument("--port", type=int, default=8000)
+
     args = ap.parse_args(argv)
     retriever = HybridRetriever(load_corpus(args.docs))
+
+    if args.cmd == "serve":
+        from .server import create_server
+
+        server = create_server(retriever, args.host, args.port)
+        print(f"Serving Bank RAG at http://{args.host}:{server.server_port}", flush=True)
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            pass
+        finally:
+            server.server_close()
+        return 0
 
     if args.cmd == "ask":
         hits = [c for c, _ in retriever.retrieve(args.question, args.k)]

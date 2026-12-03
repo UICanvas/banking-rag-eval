@@ -1,0 +1,26 @@
+[project]
+name = "bankrag"
+version = "0.1.0"
+description = "Banking-domain RAG pipeline with a retrieval evaluation harness"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+embeddings = ["sentence-transformers>=2.7"]
+vectordb = ["chromadb>=0.5"]
+llm = ["openai>=1.30"]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.scripts]
+bankrag = "bankrag.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
